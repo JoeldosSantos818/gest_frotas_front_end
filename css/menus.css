@@ -1,0 +1,12 @@
+.sidebar-item-link {
+    font-weight: 500;
+    color: #333;   
+}
+
+.sidebar-item-link.active {
+    background-color: #ffffff;
+}
+
+.sidebar-item-link:hover {
+    color: rgb(247, 5, 5);
+}
