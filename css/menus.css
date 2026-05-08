@@ -10,3 +10,11 @@
 .sidebar-item-link:hover {
     color: rgb(247, 5, 5);
 }
+.modal-content {
+    margin-top: 200px;
+}
+
+img {
+    width: 50px;
+    height: 50px;
+}

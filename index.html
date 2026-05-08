@@ -74,21 +74,101 @@
                             Mensagens
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link sidebar-item-link" href="#">
-                            <i class="bi bi-box-arrow-right"></i>
-                            Terminar Sessão
-                        </a>
-                    </li>
                 </ul>
+            </div>
+            <!-- Adicionado no dia 7 as 11horas -->
+            <div class="dropdown position-relative">
+                <div class="position-fixed ms-4 mb-5">
+                    <p class="dropdown-toggle nav-link" id="dropdown" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> Admin
+                    </p>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="jindex.html">
+                                <i class="bi bi-lock-fill"></i> Alterar Senha
+                            </a>
+                        </li>
+                        <li>
+                            <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                                <i class="bi bi-box-arrow-left"></i> Terminar Sessão
+                            </button>            
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
         <main class="col-lg-10 col-md-12 pb-5 overflow-y-auto h-100">
             <div class="row g-3 p-3">
-                
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quis totam autem laborum odit sit. Obcaecati libero voluptatem rem minus veritatis dolorem voluptatibus, eos ipsam, nihil placeat labore suscipit similique maiores.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates ducimus dolorum praesentium, soluta eum explicabo et ipsam porro, beatae molestiae voluptatum, sint animi necessitatibus omnis. Perspiciatis earum eos dolorum minus. Voluptas, voluptate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel"></h1>
+                </div>
+                <div class="modal-body">
+                    <p>Tem a certeza que deseja terminar a sessão?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Não</button>
+                    <a class="btn btn-success" data-bs-dismiss="modal" href="#">Sim</a>
+                </div>
+            </div>
+        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
