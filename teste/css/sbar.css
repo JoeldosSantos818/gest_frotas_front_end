@@ -1,0 +1,24 @@
+.sidebar-item-link {
+    font-weight: 500;
+    color: #333;
+}
+  
+.sidebar-item-link .feather {
+    margin-right: 4px;
+    color: #727272;
+}
+  
+.sidebar-item-link.active {
+    background-color: #ffffff;
+}
+  
+
+.sidebar-item-link:hover {
+    color: black;
+}
+
+.sidebar-item-link:hover .feather,
+.sidebar-item-link.active .feather {
+    color: inherit;
+}
+

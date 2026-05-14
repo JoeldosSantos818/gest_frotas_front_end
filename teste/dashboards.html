@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="pt-pt">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>GestFrotas - Dashboards</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+        <!-- my style -->
+        <link rel="stylesheet" href="css/sbar.css">
+        <link rel="stylesheet" href="css/main_style.css">
+    </head>
+    <body>
+        <!-- <button class="btn btn-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive">Toggle offcanvas</button> -->
+        <!-- top menu -->
+        <nav class="navbar navbar-expand-lg border-bottom position-sticky top-0 w-100">
+            <div class="container-fluid row">
+                <div class="col-4 d-flex align-items-center">
+                    <!-- menu button -->
+                    <button class="navbar-toggler me-2 border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="overflow-hidden me-2" style="width: 150px;">
+                        <a class="navbar-brand" href="#">
+                            <img class="w-100" src="images/mintrans_logo_2.png" alt="mintrans logo">
+                        </a>
+                    </div>
+                    <div class="d-none d-lg-block ps-3 border-start border-dark">
+                        <span class="fs-6 fw-semibold">GestFrotas | Admin page</span>
+                    </div>
+                </div>
+                <div class="col-5">
+                    <!-- <span class="w-100 d-block overflow-hidden" title="# 65 - Lorem ipsum dolor, sit amet consectetur adipisicing elit. Itaque sunt consectetur quo voluptas, corporis qui quis ipsam error sint saepe tenetur commodi, distinctio odit voluptatibus corrupti id hic ipsa aliquam?" style="text-overflow: ellipsis; white-space: nowrap;"># 65 - Lorem ipsum dolor, sit amet consectetur adipisicing elit. Itaque sunt consectetur quo voluptas, corporis qui quis ipsam error sint saepe tenetur commodi, distinctio odit voluptatibus corrupti id hic ipsa aliquam?" style="text-overflow: ellipsis; white-space: nowrap;</span> -->
+                </div>
+                <!-- notificações -->
+                <div class="col-3 d-flex justify-content-end">
+                    <div class="dropdown">
+                        <span class="btn" id="notification-button">
+                            <i class="bi bi-bell fs-4"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- main container (sidebar & main content) -->
+        <div class="container-fluid position-fixed vh-100 p-0 m-0 row">
+            <!-- sidebar menu -->
+            <div class="col-lg-2 offcanvas-lg offcanvas-start bg-body-tertiary p-0" tabindex="-1" id="offcanvasResponsive" aria-labelledby="offcanvasResponsiveLabel">
+                <div class="offcanvas-header p-3">
+                    <div class="d-flex flex-column">
+                        <div class="overflow-hidden me-2" style="width: 150px;">
+                            <a class="navbar-brand" href="#">
+                                <img class="w-100" src="images/mintrans_logo_2.png" alt="mintrans logo">
+                            </a>
+                        </div>
+                        <div>
+                            <span class="fs-6 fw-semibold">GestFrotas | Admin page</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#offcanvasResponsive" aria-label="Close"></button>
+                </div>
+                <div class="sidebar offcanvas-body position-relative d-flex flex-column overflow-y-auto p-3 pb-0" style="height: 660px;">
+                    <ul class="nav flex-column h-100">
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-semibold active" href="{% url 'management_page' %}">
+                                <i class="bi bi-house-fill"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded d-flex justify-content-between fw-normal" href="{% url 'ticket_list' %}">
+                                <div>
+                                    <i class="me-2 bi bi-ticket-perforated"></i>
+                                    Tickets 
+                                </div>
+                                <span class="text-danger">13</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded d-flex justify-content-between fw-normal" href="{% url 'task_list' %}">
+                                <div>
+                                    <i class="bi bi-clipboard-minus"></i> 
+                                    Tarefas
+                                </div>
+                                <span class="text-danger">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'team_members' %}">
+                                <i class="me-2 bi bi-people"></i>
+                                Membros da Equipa
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'groups_and_permissions' %}">
+                                <i class="bi bi-unlock2"></i>
+                                Grupos e Permissões
+                            </a>
+                        </li>
+                    </ul>
+
+                    <ul class="nav flex-column mt-4 h-100">
+                        <div class="sidebar-heading align-items-center text-muted mb-0">
+                            <span><i class="bi bi-graph-up-arrow"></i> Métricas e Logs</span>
+                        </div>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'dashboards' %}">
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            Dashboards
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'historico_interacoes' %}">
+                            <i class="bi bi-hdmi"></i>
+                            Logs de Atividades
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav flex-column mt-4 h-100">
+                        <div class="sidebar-heading d-flex justify-content-between align-items-center text-muted py-0">
+                            <span><i class="bi bi-question-lg"></i> Suporte e outros</span>
+                        </div>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'under_construction' %}">
+                                <i class="bi bi-file-text"></i>
+                                Normas e Procedimentos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'under_construction' %}">
+                                <i class="bi bi-shield-lock"></i>
+                                Politica de Privacidade
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'under_construction' %}">
+                                <i class="bi bi-info-square"></i>
+                                Informações Gerais
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- sidebar footer -->
+                    <footer class="w-100 d-flex flex-column position-sticky bottom-0 start-0 p-2 bg-body-tertiary z-3">
+                        <div class="d-none flex-column w-100 position-absolute bottom-0 z-2 mx-auto bg-white text-center p-3">
+                            <span>Deseja Terminar a sessão!?</span>
+                            <form action="">
+                                <button class="btn btn-sm btn-danger" type="submit">Confirmar</button>
+                                <button class="btn btn-sm btn-outline-secondary">Cancel</button>
+                            </form>
+                        </div>
+                        <div class="bg-white p-3 rounded">
+                            <div class="d-flex align-items-top">
+                                <i class="bi bi-person-circle fs-3 me-2 text-muted"></i>
+                                <div class="d-flex flex-column overflow-hidden">
+                                    <small class="fw-semibold overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="Joaquim Zangui">Joaquim Zangui</small>
+                                    <small class="text-muted overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="joaquim.zangui@mintrans.gov.ao">joaquim.zangui@mintrans.gov.ao</small>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm text-danger text-start mt-2" type="button"><i class="bi bi-box-arrow-left"></i> Terminar sessão</button>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+            <!-- main content -->
+            <main class="col-lg-10 col-md-12 pb-5 overflow-y-auto h-100">
+                <!-- totais de tickets -->
+                <div class="row g-3 p-3">
+                    <div class="p-1 rounded bg-light">
+                        <div class="d-flex flex-column bg-white h-100 px-4 pt-3 pb-2 rounded">
+                            <!-- total de ticket por estado -->
+                            <div class="fw-normal mb-2">
+                                <span><i class="bi bi-ticket-detailed"></i> Total de tickets por estado</span>
+                            </div>
+                            <div class="row mb-3 bg-body-tertiary rounded">
+                                <div class="col-6 col-lg-3">
+                                    <div class="d-flex flex-column p-3 rounded bg-light" title="Total Abertos">
+                                        <div class="fw-normal overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;">
+                                            <span><i class="bi bi-folder-plus"></i> Total Abertos</span>
+                                        </div>
+                                        <span class="fs-4 fw-semi-bold">12</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <div class="d-flex flex-column p-3 rounded bg-light" title="Total Em Progresso">
+                                        <div class="fw-normal overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;">
+                                            <span><i class="bi bi-hourglass"></i> Total Em Progresso</span>
+                                        </div>
+                                        <span class="fs-4 fw-semi-bold">24</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <div class="d-flex flex-column p-3 rounded bg-light" title="Total Resolvidos">
+                                        <div class="fw-normal overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;">
+                                            <span><i class="bi bi-check2-square"></i> Total Resolvidos</span>
+                                        </div>
+                                        <span class="fs-4 fw-semi-bold">52</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <div class="d-flex flex-column p-3 rounded bg-light" title="Total Fechados">
+                                        <div class="fw-normal overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;">
+                                            <span><i class="bi bi-x-square"></i> Total Fechados</span>
+                                        </div>
+                                        <span class="fs-4 fw-semi-bold">88</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- filtros -->
+                            <div class="fw-normal mb-2">
+                                <span><i class="bi bi-funnel"></i> Filtros</span>
+                            </div>
+                            <div class="row g-3 p-1" id="dashboard-filter-form">
+                                <div class="col-md-3">
+                                    <label class="form-label small"><i class="bi bi-calendar4-week"></i> Data inicial</label>
+                                    <input class="form-control form-control-sm" type="date" id="start-date" name="start_date">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small"><i class="bi bi-calendar3"></i> Data final</label>
+                                    <input class="form-control form-control-sm" type="date" id="end-date" name="end_date">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small"><i class="bi bi-people"></i> Agentes</label>
+                                    <select class="form-select form-select-sm" name="agents" id="agents">
+                                        <option value="">Todos os Técnicos</option>
+                                        <option value="joaquim.zangui">joaquim Zangui</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small"><i class="bi bi-buildings"></i> Gabinetes</label>
+                                    <select class="form-select form-select-sm" name="departments" id="departments">
+                                        <option value="">Todos os departamentos</option>
+                                            <option value="GEPE">GEPE</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 col-md-6 col-lg-3 ms-auto d-flex gap-2">
+                                    <button class="btn btn-sm btn-primary w-100" id="filter-button"><i class="bi bi-funnel me-1"></i>Filtrar</button>
+                                    <button class="btn btn-sm btn-outline-secondary w-100" id="clear-filters" type="button"><i class="bi bi-x-circle"></i> Limpar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- gráficos e tickets -->
+                <div class="row g-3 p-3">
+                    <div class="col-lg-12">
+                        <div class="d-flex flex-column p-1 rounded bg-light" style="height: 290px;">
+                            <div class="bg-white h-100 px-3 pt-3 pb-5 rounded">
+                                <div class="fw-normal mb-2">
+                                    <span><i class="bi bi-graph-up"></i> Tickets por mês</span>
+                                </div>
+                                <!-- gráfico de linha -->
+                                <canvas id="ticketsLinhaChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-column p-1 rounded bg-light" style="height: 290px;">
+                            <div class="bg-white h-100 px-3 pt-3 pb-5 rounded">
+                                <div class="fw-normal mb-2">
+                                    <span><i class="bi bi-pie-chart"></i> Distribuição por estado de tickets</span>
+                                </div>
+                                <!-- gráfico de pizza -->
+                                <canvas id="prioridadesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-column p-1 rounded bg-light" style="height: 290px;">
+                            <div class="bg-white h-100 px-3 pt-3 pb-5 rounded">
+                                <div class="fw-normal mb-2">
+                                    <span><i class="bi bi-calendar2-check"></i> Tickets por Tempo de resolução</span>
+                                </div>
+                                <!-- gráfico de linha -->
+                                <canvas id="tempoDeResolucaoDeTickets"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-column p-1 rounded bg-light" style="height: 290px;">
+                            <div class="bg-white h-100 px-3 pt-3 pb-5 rounded">
+                                <div class="fw-normal mb-2">
+                                    <span><i class="bi bi-bar-chart"></i> Distribuição por Gabinetes</span>
+                                </div>
+                                <!-- gráfico de donut -->
+                                <canvas id="ticketPorGabinete"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-column p-1 rounded bg-light" style="height: 290px;">
+                            <div class="bg-white h-100 px-3 pt-3 pb-5 rounded">
+                                <div class="fw-normal mb-2">
+                                    <span><i class="bi bi-grid-3x3-gap"></i> Tickets por Tópico</span>
+                                </div>
+                                <!-- <div class="mt-3 d-flex flex-wrap gap-2 align-items-center" style="font-size: .85rem;">
+                                    <span class="text-muted">Legenda:</span>
+                                    <span class="d-flex align-items-center gap-1"><span style="width: 12px; height: 12px; background: #687EFF; display: inline-block; border-radius: 2px;"></span>Suporte</span>
+                                    <span class="d-flex align-items-center gap-1"><span style="width: 12px; height: 12px; background: #80B3FF; display: inline-block; border-radius: 2px;"></span>Infra</span>
+                                    <span class="d-flex align-items-center gap-1"><span style="width: 12px; height: 12px; background: #406AAF; display: inline-block; border-radius: 2px;"></span>Aplicações</span>
+                                    <span class="d-flex align-items-center gap-1"><span style="width: 12px; height: 12px; background: #B6FFFA; display: inline-block; border-radius: 2px;"></span>Segurança</span>
+                                    <span class="d-flex align-items-center gap-1"><span style="width: 12px; height: 12px; background: #BEFFF7; display: inline-block; border-radius: 2px;"></span>Outros</span>
+                                </div> -->
+                                <!-- gráfico treemap -->
+                                <canvas id="ticketsCategoriaChart" style="background-color: #f4f7fb; border-radius: 12px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- page footer -->
+                <hr class="w-25 m-auto mt-5 border-secondary">
+                <footer class="w-100 text-center mb-4 p-2">
+                    <span class="text-muted">Mintrans - 2026</span>
+                </footer>
+            </main>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <!-- 
+            chart.js plugins 
+            ----------------------------------------------------------
+         -->
+
+        <!-- plugin para gráficos do tipo treemap -->
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@3.1.0/dist/chartjs-chart-treemap.min.js"></script>
+        <!-- plagin para apresentar os dados dentro das fatias de pizza -->
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+        <script>
+            const ticketsLinhaCtx = document.getElementById('ticketsLinhaChart').getContext('2d');
+            new Chart(ticketsLinhaCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'],
+                    datasets: [{
+                        label: 'Tickets por mês',
+                        data: [18, 22, 20, 25, 23, 30, 28],
+                        borderColor: '#0000ff',
+                        backgroundColor: 'rgba(0, 187, 255, 0.629)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#ffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Linha: Tickets por mês'
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 5
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ticketsCategoriaCtx = document.getElementById('ticketsCategoriaChart').getContext('2d');
+            const treemapLabelPlugin = {
+                id: 'treemapLabelPlugin',
+                afterDatasetsDraw(chart) {
+                    const ctx = chart.ctx;
+                    chart.data.datasets.forEach((dataset, datasetIndex) => {
+                        const meta = chart.getDatasetMeta(datasetIndex);
+                        if (!meta || meta.type !== 'treemap') return;
+                        meta.data.forEach((element, index) => {
+                            const raw = dataset.tree?.[index] || {};
+                            const label = raw.label || '';
+                            const value = raw.value;
+                            if (!label) return;
+
+                            const width = element.width ?? (element.right - element.left);
+                            const height = element.height ?? (element.bottom - element.top);
+                            if (width < 36 || height < 20) return;
+
+                            const maxWidth = Math.max(width - 12, 20);
+                            let fontSize = Math.min(13, Math.max(9, Math.floor(height / 5)));
+                            ctx.save();
+                            ctx.fillStyle = '#ffffff';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.font = `bold ${fontSize}px sans-serif`;
+
+                            const text = value !== undefined ? `${label}: ${value}` : label;
+                            let lines = [text];
+                            if (ctx.measureText(text).width > maxWidth) {
+                                const valueLine = value !== undefined ? `${value}` : '';
+                                let labelLine = label;
+                                while (ctx.measureText(labelLine + '…').width > maxWidth && labelLine.length > 0) {
+                                    labelLine = labelLine.slice(0, -1);
+                                }
+                                if (labelLine.length < label.length) {
+                                    labelLine += '…';
+                                }
+                                lines = valueLine ? [labelLine, valueLine] : [labelLine];
+                            }
+
+                            const lineHeight = fontSize * 1.2;
+                            const totalHeight = lines.length * lineHeight;
+                            let y = element.y + height / 2 - totalHeight / 2 + lineHeight / 2;
+                            lines.forEach((line) => {
+                                ctx.fillText(line, element.x + width / 2, y, maxWidth);
+                                y += lineHeight;
+                            });
+                            ctx.restore();
+                        });
+                    });
+                }
+            };
+
+            new Chart(ticketsCategoriaCtx, {
+                type: 'treemap',
+                data: {
+                    datasets: [{
+                        tree: [
+                            { value: 32, label: 'Suporte', backgroundColor: '#687EFF' },
+                            { value: 18, label: 'Infra', backgroundColor: '#80B3FF' },
+                            { value: 25, label: 'Aplicações', backgroundColor: '#98E4FF' },
+                            { value: 12, label: 'Segurança', backgroundColor: '#B6FFFA' },
+                            { value: 9, label: 'Outros', backgroundColor: '#BEFFF7' }
+                        ],
+                        key: 'value',
+                        groups: ['label'],
+                        borderColor: '#ffffff',
+                        borderWidth: 2,
+                        spacing: 1,
+                        backgroundColor: function(context) {
+                            const raw = context.raw || {};
+                            return raw.backgroundColor || '#80B3FF';
+                        }
+                    }]
+                },
+                plugins: [treemapLabelPlugin],
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: false,
+                            text: 'Treemap: Tickets por Tópico'
+                        },
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.raw.value ?? context.raw.v;
+                                    return `${context.raw.label}: ${value} tickets`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const tempoDeResolucaoDeTickets = document.getElementById('tempoDeResolucaoDeTickets').getContext('2d');
+            new Chart(tempoDeResolucaoDeTickets, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'],
+                    datasets: [{
+                        label: 'Tempo de resolução',
+                        data: [18, 22, 20, 25, 23, 30, 28],
+                        borderColor: '#ff0000',
+                        pointStyle: 'cicle',
+                        pointRadius: 7,
+                        pointBackgroundColor: '#ff0000'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Linha: Tempo médio de resolução de tickets'
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 5
+                            }
+                        }
+                    }
+                }
+            });
+
+            const prioridadesCtx = document.getElementById('prioridadesChart').getContext('2d');
+            new Chart(prioridadesCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Aberto', 'Em progresso', 'Resolvido', 'Fechado'],
+                    datasets: [{
+                        label: 'Prioridades',
+                        data: [45, 35, 20, 15],
+                        backgroundColor: ['#001BB7', '#FF8040', '#48A111', '#D61355']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Pizza: Distribuição de Estados'
+                        },
+                        legend: {
+                            position: 'right'
+                        },
+                        datalabels: {
+                            color: '#fff', // cor do texto
+                            formatter: (value, ctx) => {
+                                let sum = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                let percentage = (value * 100 / sum).toFixed(1) + "%";
+                                return percentage; // mostra em percentagem
+                                // return value; // mostra o valor
+                            },
+                            font: {
+                                weight: 'bold',
+                                size: 14
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let dataset = context.dataset;
+                                    let total = dataset.data.reduce((a, b) => a + b, 0);
+                                    let value = dataset.data[context.dataIndex];
+                                    let percentage = (value * 100 / total).toFixed(1) + "%";
+                                    
+                                    // Exibe label + valor + percentual
+                                    return context.label + " - Tickets: " + value + " (" + percentage + ")";
+                                }
+                            }
+                        }
+                    }
+                },
+                plugins: [ChartDataLabels]
+            });
+            const ticketPorGabinete = document.getElementById('ticketPorGabinete').getContext('2d');
+            new Chart(ticketPorGabinete, {
+                type: 'bar',
+                data: {
+                    labels: ['GEPE', 'GAI', 'GC', 'GRH', 'GJI', 'GTICII', 'GM', 'DENC'],
+                    datasets: [{
+                        label: 'Prioridades',
+                        data: [45, 35, 20, 22, 70, 29, 14, 9],
+                        backgroundColor: ['#25671E', '#48A111', '#6CA651', '#67C090', '#215B63', '#4C8CE4', '#406093', '#4D2B8C']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Pizza: Distribuição de Gabinetes'
+                        },
+                        legend: {
+                            display: false,
+                        },
+                        datalabels: {
+                            color: '#fff', // cor do texto
+                            formatter: (value, ctx) => {
+                                let sum = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                let percentage = (value * 100 / sum).toFixed(1) + "%";
+                                return percentage; // mostra em percentagem
+                                // return value; // mostra o valor
+                            },
+                            font: {
+                                weight: 'bold',
+                                size: 14
+                            },
+                            anchor: 'center',   // prende no fim da fatia
+                            align: 'center',    // alinha para fora
+                            offset: 3       // distância em pixels para fora
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let dataset = context.dataset;
+                                    let total = dataset.data.reduce((a, b) => a + b, 0);
+                                    let value = dataset.data[context.dataIndex];
+                                    let percentage = (value * 100 / total).toFixed(1) + "%";
+                                    
+                                    // Exibe label + valor + percentual
+                                    return context.label + " - Tickets: " + value + " (" + percentage + ")";
+                                }
+                            }
+                        }
+                    }
+                },
+                plugins: [ChartDataLabels]
+            });
+        </script>
+    </body>
+</html>

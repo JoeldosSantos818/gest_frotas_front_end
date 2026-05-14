@@ -1,0 +1,33 @@
+/* 1. The entire scrollbar */
+::-webkit-scrollbar {
+  width: 7px; /* Width of vertical scrollbar */
+  height: 12px; /* Height of horizontal scrollbar */
+}
+
+/* 2. The track (background) of the scrollbar */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+/* 3. The draggable thumb */
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+  border: 2px solid #f1f1f1; /* Creates padding around thumb */
+}
+
+/* 4. Thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+  color: rgba(0, 187, 255, 0.629);
+}
+
+/* efeito de vidro fosco */
+.glass {
+  background: rgba(255, 255, 255, 0.2); /* branco translúcido */
+  backdrop-filter: blur(10px);           /* aplica desfoque ao fundo */
+  -webkit-backdrop-filter: blur(10px);   /* compatibilidade Safari */
+  border-radius: 8px;
+  padding: 1rem;
+}
