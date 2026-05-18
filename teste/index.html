@@ -72,15 +72,6 @@
                         <li class="nav-item">
                             <a class="nav-link sidebar-item-link rounded d-flex justify-content-between fw-normal" href="#">
                                 <div>
-                                    <i class="bi bi-bar-chart"></i>
-                                    Relatórios
-                                </div>
-                                <span class="text-danger">5</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded d-flex justify-content-between fw-normal" href="#">
-                                <div>
                                     <i class="bi bi-chat-left-text"></i> 
                                     Mensagens
                                 </div>
@@ -93,24 +84,12 @@
                                 Membros da Equipa
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="#">
-                                <i class="bi bi-unlock2"></i>
-                                Grupos e Permissões
-                            </a>
-                        </li>
                     </ul>
 
                     <ul class="nav flex-column mt-4 h-100">
                         <div class="sidebar-heading align-items-center text-muted mb-0">
-                            <span><i class="bi bi-graph-up-arrow"></i> Serviços</span>
+                            <span><i class="bi bi-card-list"></i> Serviços</span>
                         </div>
-                        <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="dashboards.html">
-                            <i class="bi bi-speedometer2 me-2"></i>
-                            Dashboards
-                            </a>
-                        </li>
                         <li class="nav-item">
                             <a class="nav-link sidebar-item-link rounded fw-normal" href="#">
                             <i class="bi bi-geo-alt"></i>
@@ -127,6 +106,20 @@
                             <a class="nav-link sidebar-item-link rounded fw-normal" href="#">
                             <i class="bi bi-people"></i>
                             Motoristas
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav flex-column mt-4 h-100">
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="dashboards.html">
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            Dashboards
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="#">
+                                <i class="bi bi-bar-chart"></i>
+                                Relatórios
                             </a>
                         </li>
                     </ul>
@@ -152,10 +145,12 @@
                                 <i class="bi bi-person-circle fs-3 me-2 text-muted"></i>
                                 <div class="d-flex flex-column overflow-hidden">
                                     <small class="fw-semibold overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="Admin">Admin</small>
-                                    <small class="text-muted overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="Admin.@mintrans.gov.ao">admin.zangui@mintrans.gov.ao</small>
+                                    <small class="text-muted overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="Admin.@mintrans.gov.ao">admin.joel@mintrans.gov.ao</small>
                                 </div>
                             </div>
-                            <button class="btn btn-sm text-danger text-start mt-2" type="button"><i class="bi bi-box-arrow-left"></i> Terminar sessão</button>
+                            <button class="btn btn-sm text-danger text-start mt-2" type="button" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                                <i class="bi bi-box-arrow-left"></i> Terminar sessão
+                            </button>
                         </div>
                     </footer>
                 </div>
@@ -177,7 +172,7 @@
                             <div class="fw-normal overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;">
                                 <span><i class="bi bi-hourglass"></i> Total de Motoristas</span>
                             </div>
-                            <span class="fs-4 fw-semi-bold">24</span>
+                                <span class="fs-4 fw-semi-bold">24</span>
                         </div>
                     </div>
                     <div class="col-6 col-lg-4">
@@ -199,34 +194,29 @@
                     </div>
                 </div>
                 <div class="row g-3 p-3">
-                    <div class="col-lg-6">
+                    <div class="col-lg-4">
                         <div class="d-flex flex-column p-1 rounded bg-light" style="height: 290px;">
                             <div class="bg-white h-100 px-3 pt-3 pb-5 rounded">
                                 <div class="fw-normal mb-2">
-                                    <span><i class="bi bi-chat-left"></i>Mensagens</span>
+                                    <span><i class="bi bi-envelope-check"></i> Mensagens</span>
                                 </div>
-                                <div class="row">
-                                    <div class="col-2">
-                                        <div class="card p-1 rounded b">
-                                            <div class="card-body">
-                                                <i class="bi bi-person-circle">Admin</i>
-                                                <p class="card-text">Olá</p>
-                                            </div>
-                                        </div>
+                                <div class="d-flex flex-column gap-2 overflow-y-auto w-25">
+                                    <div class="border-start border-dark border-3 ps-2">
+                                        <strong>Admin</strong>
                                     </div>
-                                    <div class="col-2">
-                                        <div class="card p-1 rounded bg-light">
-                                            <div class="card-body">
-                                                <i class="bi bi-person-circle">Joel</i>
-                                                <p class="card-text">Olá</p>
-                                            </div>
-                                        </div>
+                                    <span class="badge bg-info rounded-2 text-white">Destinatário</span>
+                                    <div class="border-start border-dark border-3 ps-2">
+                                        <strong>Motoristas</strong>
                                     </div>
                                 </div>
+                                <div class="d-flex flex-column gap-2 mt-3 bg-warning p-2 text-white" id="mensagem">
+                                    <p>Todos os mototoristas devem se dirigir ao escritório para uma reunião programada para esta sexta-feira.</p>
+                                </div>
+                                <small class="text-muted border-bottom p-1">Enviado hoje há 20 minutos</small>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6">
+                    <div class="col-lg-8">
                         <div class="d-flex flex-column p-1 rounded bg-light" style="height: 290px;">
                             <div class="bg-white h-100 px-3 pt-3 pb-5 rounded">
                                 <div class="fw-normal mb-2">
@@ -244,6 +234,23 @@
                     <span class="text-muted">Mintrans - 2026</span>
                 </footer>
             </main>
+        </div>
+         <!-- Modal -->
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="staticBackdropLabel"></h1>
+                    </div>
+                    <div class="modal-body">
+                        <p>Tem a certeza que deseja terminar a sessão?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Não</button>
+                        <a class="btn btn-success" data-bs-dismiss="modal" href="#">Sim</a>
+                    </div>
+                </div>
+            </div>
         </div> 
 
         <!-- bootstrap -->
@@ -261,7 +268,7 @@
                     labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago'],
                     datasets: [{
                         label: 'Prioridades',
-                        data: [45, 35, 20, 22, 70, 29, 14, 9],
+                        data: [45, 35, 20, 22, 70, 29, 14, 19],
                         backgroundColor: ['#25671E', '#48A111', '#6CA651', '#67C090', '#215B63', '#4C8CE4', '#406093', '#4D2B8C']
                     }]
                 },
@@ -310,6 +317,6 @@
                 plugins: [ChartDataLabels]
             });
         </script>
-        
+
     </body>
 </html>
