@@ -65,79 +65,69 @@
                 <div class="sidebar offcanvas-body position-relative d-flex flex-column overflow-y-auto p-3 pb-0" style="height: 660px;">
                     <ul class="nav flex-column h-100">
                         <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-semibold active" href="{% url 'management_page' %}">
-                                <i class="bi bi-house-fill"></i> Home
+                            <a class="nav-link sidebar-item-link rounded fw-semibold active" href="index.html">
+                                <i class="bi bi-house"></i> Home
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded d-flex justify-content-between fw-normal" href="{% url 'ticket_list' %}">
+                            <a class="nav-link sidebar-item-link rounded d-flex justify-content-between fw-normal" href="mensagens.html">
                                 <div>
-                                    <i class="me-2 bi bi-ticket-perforated"></i>
-                                    Tickets 
-                                </div>
-                                <span class="text-danger">13</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded d-flex justify-content-between fw-normal" href="{% url 'task_list' %}">
-                                <div>
-                                    <i class="bi bi-clipboard-minus"></i> 
-                                    Tarefas
+                                    <i class="bi bi-chat-left-text"></i> 
+                                    Mensagens
                                 </div>
                                 <span class="text-danger">5</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'team_members' %}">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="membros_equipa.html">
                                 <i class="me-2 bi bi-people"></i>
                                 Membros da Equipa
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'groups_and_permissions' %}">
-                                <i class="bi bi-unlock2"></i>
-                                Grupos e Permissões
                             </a>
                         </li>
                     </ul>
 
                     <ul class="nav flex-column mt-4 h-100">
                         <div class="sidebar-heading align-items-center text-muted mb-0">
-                            <span><i class="bi bi-graph-up-arrow"></i> Métricas e Logs</span>
+                            <span><i class="bi bi-card-list"></i> Serviços</span>
                         </div>
                         <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'dashboards' %}">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="localizar_veiculo.html">
+                            <i class="bi bi-geo-alt"></i>
+                            Localizar Veículos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="veiculos.html">
+                            <i class="bi bi-car-front"></i>
+                            Veículos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="motoristas.html">
+                            <i class="bi bi-people"></i>
+                            Motoristas
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="nav flex-column mt-4 h-100">
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-item-link active rounded fw-normal" href="dashboards.html">
                             <i class="bi bi-speedometer2 me-2"></i>
                             Dashboards
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'historico_interacoes' %}">
-                            <i class="bi bi-hdmi"></i>
-                            Logs de Atividades
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="relatorios.html">
+                                <i class="bi bi-bar-chart"></i>
+                                Relatórios
                             </a>
                         </li>
                     </ul>
                     <ul class="nav flex-column mt-4 h-100">
-                        <div class="sidebar-heading d-flex justify-content-between align-items-center text-muted py-0">
-                            <span><i class="bi bi-question-lg"></i> Suporte e outros</span>
-                        </div>
                         <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'under_construction' %}">
-                                <i class="bi bi-file-text"></i>
-                                Normas e Procedimentos
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'under_construction' %}">
-                                <i class="bi bi-shield-lock"></i>
-                                Politica de Privacidade
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link sidebar-item-link rounded fw-normal" href="{% url 'under_construction' %}">
-                                <i class="bi bi-info-square"></i>
-                                Informações Gerais
+                            <a class="nav-link sidebar-item-link rounded fw-normal" href="ajuda.html">
+                                <i class="bi bi-info-circle"></i>
+                                Ajuda
                             </a>
                         </li>
                     </ul>
@@ -154,11 +144,13 @@
                             <div class="d-flex align-items-top">
                                 <i class="bi bi-person-circle fs-3 me-2 text-muted"></i>
                                 <div class="d-flex flex-column overflow-hidden">
-                                    <small class="fw-semibold overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="Joaquim Zangui">Joaquim Zangui</small>
-                                    <small class="text-muted overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="joaquim.zangui@mintrans.gov.ao">joaquim.zangui@mintrans.gov.ao</small>
+                                    <small class="fw-semibold overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="Admin">Admin</small>
+                                    <small class="text-muted overflow-hidden" style="text-overflow: ellipsis; white-space: nowrap;" title="Admin.@mintrans.gov.ao">admin.joel@mintrans.gov.ao</small>
                                 </div>
                             </div>
-                            <button class="btn btn-sm text-danger text-start mt-2" type="button"><i class="bi bi-box-arrow-left"></i> Terminar sessão</button>
+                            <button class="btn btn-sm text-danger text-start mt-2" type="button" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                                <i class="bi bi-box-arrow-left"></i> Terminar sessão
+                            </button>
                         </div>
                     </footer>
                 </div>
